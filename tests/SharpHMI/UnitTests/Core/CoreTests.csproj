@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/SharpHMI/Core/Mugu.SharpHMI.Core.csproj" />
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/Operations/Mugu.SharpHMI.Operations.csproj"/>
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/Modbus/Mugu.SharpHMI.Modbus.csproj"/>
+    <ProjectReference Include="../../TestFixtures/Slave/Mugu.SharpHMI.Slave.csproj"/>
+    <ProjectReference Include="../../PluginTests/TestPlugin/Mugu.SharpHMI.TestPlugin.csproj"/>
+  </ItemGroup>
+</Project>

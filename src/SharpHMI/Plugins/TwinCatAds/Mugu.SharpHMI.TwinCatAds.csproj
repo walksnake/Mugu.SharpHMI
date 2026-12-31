@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>使用 Beckhoff ADS .NET 客户端的 TwinCAT 3 符号读写、批量采集与通知驱动。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TwinCatAdsTests" />
+    <ProjectReference Include="../../Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+    <PackageReference Include="Beckhoff.TwinCAT.Ads" Version="8.0.123" />
+  </ItemGroup>
+</Project>

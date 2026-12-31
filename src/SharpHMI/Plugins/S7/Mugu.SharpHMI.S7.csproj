@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SharpHMI 经典 S7 通信区驱动，标准绝对地址与原生位写。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Abstractions/Mugu.SharpHMI.Abstractions.csproj"/>
+    <PackageReference Include="S7netplus" Version="0.20.0" />
+    <InternalsVisibleTo Include="S7Tests" />
+  </ItemGroup>
+</Project>

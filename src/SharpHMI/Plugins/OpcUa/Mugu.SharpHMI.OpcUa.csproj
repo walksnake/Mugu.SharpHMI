@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SharpHMI 安全 OPC UA 标量读写、批读及订阅驱动。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Client" Version="1.5.378.210" />
+    <InternalsVisibleTo Include="OpcUaTests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ProtocolDemo</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/SharpHMI/Wpf/Mugu.SharpHMI.Wpf.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Production.Wpf/Mugu.SharpHMI.Production.Wpf.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/Storage.Sqlite/Mugu.SharpHMI.Storage.Sqlite.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/S7/Mugu.SharpHMI.S7.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/Mitsubishi/Mugu.SharpHMI.Mitsubishi.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/Fins/Mugu.SharpHMI.Fins.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/TwinCatAds/Mugu.SharpHMI.TwinCatAds.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/OpcUa/Mugu.SharpHMI.OpcUa.csproj"/>
+    <ProjectReference Include="../../../tests/SharpHMI/TestFixtures/Slave/Mugu.SharpHMI.Slave.csproj"/>
+    <ProjectReference Include="../../../tests/SharpHMI/TestFixtures/S7/S7Fixture.csproj"/>
+    <ProjectReference Include="../../../tests/SharpHMI/TestFixtures/MelsecFins/MelsecFinsFixture.csproj"/>
+    <ProjectReference Include="../../../tests/SharpHMI/TestFixtures/TwinCatAds/TwinCatAdsFixture.csproj"/>
+    <ProjectReference Include="../../../tests/SharpHMI/TestFixtures/OpcUa/OpcUaFixture.csproj"/>
+  </ItemGroup>
+</Project>

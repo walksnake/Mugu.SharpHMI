@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SharpHMI 本地验收专用 Modbus 从站，独立实现协议帧。</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,128 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:h="urn:mugu:sharphmi"
+    xmlns:local="clr-namespace:TankDemo">
+    <h:Translations x:Key="Words">
+        <h:Language Culture="zh-CN">
+            <h:Phrase Key="Simulation" Text="本机仿真"/>
+            <h:Phrase Key="Overview" Text="双罐总览"/>
+            <h:Phrase Key="Trends" Text="趋势曲线"/>
+            <h:Phrase Key="Recipes" Text="配方管理"/>
+            <h:Phrase Key="Alarms" Text="告警中心"/>
+            <h:Phrase Key="Controls" Text="控制与输入"/>
+            <h:Phrase Key="Elements" Text="图形与仪表"/>
+            <h:Phrase Key="Records" Text="数据记录"/>
+            <h:Phrase Key="Users" Text="用户与权限"/>
+            <h:Phrase Key="Diagnostics" Text="通信诊断"/>
+            <h:Phrase Key="TankA" Text="A 罐液位"/>
+            <h:Phrase Key="InletLmin" Text="进水流量 · L/min"/>
+            <h:Phrase Key="TankB" Text="B 罐液位"/>
+            <h:Phrase Key="Highlimit" Text="告警上限 · %"/>
+            <h:Phrase Key="TankBsettings" Text="B 罐参数"/>
+            <h:Phrase Key="Highlimit1100" Text="液位上限  ·  1 – 100 %"/>
+            <h:Phrase Key="Reviewandsend" Text="预览并写入"/>
+            <h:Phrase Key="Mutefeedback" Text="消音反馈"/>
+            <h:Phrase Key="Mute" Text="消音"/>
+            <h:Phrase Key="Unmute" Text="解除"/>
+            <h:Phrase Key="Simulation2" Text="模拟工况"/>
+            <h:Phrase Key="Highlevel" Text="触发超限"/>
+            <h:Phrase Key="Normal" Text="恢复正常"/>
+            <h:Phrase Key="Cycle" Text="自动循环"/>
+            <h:Phrase Key="Hold" Text="保持液位"/>
+            <h:Phrase Key="Deltapp" Text="液位差  ·  百分点"/>
+            <h:Phrase Key="Pumpspeed" Text="泵速  ·  %"/>
+            <h:Phrase Key="BatchID" Text="批次编号"/>
+            <h:Phrase Key="Pumpcontrols" Text="泵速与启停"/>
+            <h:Phrase Key="Setspeed" Text="提交泵速"/>
+            <h:Phrase Key="Speedfeedback" Text="泵速回读  ·  %"/>
+            <h:Phrase Key="Start" Text="启动"/>
+            <h:Phrase Key="Stop" Text="停止"/>
+            <h:Phrase Key="Running" Text="运行反馈"/>
+            <h:Phrase Key="Batchandmode" Text="批号与模式"/>
+            <h:Phrase Key="BatchID32bytes" Text="批次编号 · 32 字节"/>
+            <h:Phrase Key="SetbatchID" Text="写入批号"/>
+            <h:Phrase Key="Processmode" Text="工艺模式"/>
+            <h:Phrase Key="Standby" Text="待机"/>
+            <h:Phrase Key="Inlet" Text="进料"/>
+            <h:Phrase Key="Outlet" Text="出料"/>
+            <h:Phrase Key="Setmode" Text="提交模式"/>
+            <h:Phrase Key="Returntostandby" Text="切回待机"/>
+            <h:Phrase Key="Touchinput" Text="原生输入测试"/>
+            <h:Phrase Key="Localdateandtime" Text="本机日期和时间"/>
+            <h:Phrase Key="Editablelist" Text="可编辑下拉框"/>
+            <h:Phrase Key="Notesdoubletaptoedit" Text="本地备注 · 双击编辑"/>
+            <h:Phrase Key="DropBwritereply" Text="丢弃下次 B 写应答"/>
+            <h:Phrase Key="Reconcilerow" Text="核对选中项"/>
+            <h:Phrase Key="Touchtoinspectpinchorscrolltozoom" Text="触摸查看采样值，点按右上角缩放"/>
+            <h:Phrase Key="TankBhistory" Text="B 罐历史液位"/>
+            <h:Phrase Key="XYAversusB" Text="液位关联  ·  X 为 A 罐，Y 为 B 罐"/>
+            <h:Phrase Key="Levelproportions" Text="液位读数占比"/>
+            <h:Phrase Key="Ring" Text="环形进度"/>
+            <h:Phrase Key="Scale" Text="弧形量表"/>
+            <h:Phrase Key="Gauge" Text="指针仪表"/>
+            <h:Phrase Key="Vectorcanvas" Text="矢量画布与流动块"/>
+            <h:Phrase Key="TwintanksInsetRotationGIF" Text="双罐系统   ·   画中画   /   旋转图形   /   动图"/>
+            <h:Phrase Key="Batchcodes" Text="批号二维码与条码"/>
+        </h:Language>
+        <h:Language Culture="en-US">
+            <h:Phrase Key="Simulation" Text="Simulation"/>
+            <h:Phrase Key="Overview" Text="Overview"/>
+            <h:Phrase Key="Trends" Text="Trends"/>
+            <h:Phrase Key="Recipes" Text="Recipes"/>
+            <h:Phrase Key="Alarms" Text="Alarms"/>
+            <h:Phrase Key="Controls" Text="Controls"/>
+            <h:Phrase Key="Elements" Text="Elements"/>
+            <h:Phrase Key="Records" Text="Records"/>
+            <h:Phrase Key="Users" Text="Users"/>
+            <h:Phrase Key="Diagnostics" Text="Diagnostics"/>
+            <h:Phrase Key="TankA" Text="Tank A"/>
+            <h:Phrase Key="InletLmin" Text="Inlet · L/min"/>
+            <h:Phrase Key="TankB" Text="Tank B"/>
+            <h:Phrase Key="Highlimit" Text="High limit · %"/>
+            <h:Phrase Key="TankBsettings" Text="Tank B settings"/>
+            <h:Phrase Key="Highlimit1100" Text="High limit  ·  1 – 100 %"/>
+            <h:Phrase Key="Reviewandsend" Text="Review and send"/>
+            <h:Phrase Key="Mutefeedback" Text="Mute feedback"/>
+            <h:Phrase Key="Mute" Text="Mute"/>
+            <h:Phrase Key="Unmute" Text="Unmute"/>
+            <h:Phrase Key="Simulation2" Text="Simulation"/>
+            <h:Phrase Key="Highlevel" Text="High level"/>
+            <h:Phrase Key="Normal" Text="Normal"/>
+            <h:Phrase Key="Cycle" Text="Cycle"/>
+            <h:Phrase Key="Hold" Text="Hold"/>
+            <h:Phrase Key="Deltapp" Text="Delta  ·  pp"/>
+            <h:Phrase Key="Pumpspeed" Text="Pump speed  ·  %"/>
+            <h:Phrase Key="BatchID" Text="Batch ID"/>
+            <h:Phrase Key="Pumpcontrols" Text="Pump controls"/>
+            <h:Phrase Key="Setspeed" Text="Set speed"/>
+            <h:Phrase Key="Speedfeedback" Text="Speed feedback  ·  %"/>
+            <h:Phrase Key="Start" Text="Start"/>
+            <h:Phrase Key="Stop" Text="Stop"/>
+            <h:Phrase Key="Running" Text="Running"/>
+            <h:Phrase Key="Batchandmode" Text="Batch and mode"/>
+            <h:Phrase Key="BatchID32bytes" Text="Batch ID · 32 bytes"/>
+            <h:Phrase Key="SetbatchID" Text="Set batch ID"/>
+            <h:Phrase Key="Processmode" Text="Process mode"/>
+            <h:Phrase Key="Standby" Text="Standby"/>
+            <h:Phrase Key="Inlet" Text="Inlet"/>
+            <h:Phrase Key="Outlet" Text="Outlet"/>
+            <h:Phrase Key="Setmode" Text="Set mode"/>
+            <h:Phrase Key="Returntostandby" Text="Return to standby"/>
+            <h:Phrase Key="Touchinput" Text="Touch input"/>
+            <h:Phrase Key="Localdateandtime" Text="Local date and time"/>
+            <h:Phrase Key="Editablelist" Text="Editable list"/>
+            <h:Phrase Key="Notesdoubletaptoedit" Text="Notes · double tap to edit"/>
+            <h:Phrase Key="DropBwritereply" Text="Drop B write reply"/>
+            <h:Phrase Key="Reconcilerow" Text="Reconcile row"/>
+            <h:Phrase Key="Touchtoinspectpinchorscrolltozoom" Text="Touch to inspect, tap the zoom buttons"/>
+            <h:Phrase Key="TankBhistory" Text="Tank B history"/>
+            <h:Phrase Key="XYAversusB" Text="XY  ·  A versus B"/>
+            <h:Phrase Key="Levelproportions" Text="Level proportions"/>
+            <h:Phrase Key="Ring" Text="Ring"/>
+            <h:Phrase Key="Scale" Text="Scale"/>
+            <h:Phrase Key="Gauge" Text="Gauge"/>
+            <h:Phrase Key="Vectorcanvas" Text="Vector canvas"/>
+            <h:Phrase Key="TwintanksInsetRotationGIF" Text="Twin tanks   ·   Inset   /   Rotation   /   GIF"/>
+            <h:Phrase Key="Batchcodes" Text="Batch codes"/>
+        </h:Language>
+    </h:Translations>
+</ResourceDictionary>

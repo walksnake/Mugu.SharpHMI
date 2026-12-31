@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Mugu.SharpHMI.Wpf</RootNamespace>
+    <Description>SharpHMI 触屏仪表、图表、条码与多帧图像控件。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets/Fan.gif" />
+    <None Update="ZXing.Net.LICENSE" Pack="true" PackagePath="ThirdParty/" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+    <InternalsVisibleTo Include="ElementsTests" />
+  </ItemGroup>
+</Project>

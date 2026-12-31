@@ -1,0 +1,179 @@
+<Window x:Class="ProtocolDemo.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SharpHMI   /   多协议验收站"
+        Width="1260" Height="824" MinWidth="960" MinHeight="680" WindowStartupLocation="CenterScreen"
+        FontFamily="Microsoft YaHei UI" FontSize="15" Background="#EDF2F6" Foreground="#143249">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinHeight" Value="46"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#163A51"/>
+            <Setter Property="Background" Value="#E6F0F4"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="7" Padding="7,4" x:Name="Tile">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="Opacity" Value="0.84"/></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tile" Property="Opacity" Value="0.58"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Tile" Property="Opacity" Value="0.48"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Border" x:Key="Panel">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18,14"/>
+            <Setter Property="Margin" Value="6"/>
+        </Style>
+        <Style x:Key="Title" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="19"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Background="#EDF2F6">
+        <Border DockPanel.Dock="Top" Background="#102D42" Padding="26,15">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Foreground="#78E6CE" x:Name="Health"/>
+                <StackPanel Orientation="Horizontal">
+                    <Path Stroke="#46DDC2" StrokeThickness="4" Data="M0 21 H9 V4 H26 V14 H38" VerticalAlignment="Center"/>
+                    <TextBlock Text="SharpHMI" FontSize="23" FontWeight="Bold" Foreground="White" Margin="12,0,26,0"/>
+                    <TextBlock Text="多协议验收站" FontSize="19" Foreground="#D6E5F2"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Viewbox Stretch="Uniform" StretchDirection="Both">
+            <Grid Width="1216" Height="684">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="790"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="110"/><RowDefinition Height="414"/><RowDefinition/></Grid.RowDefinitions>
+                <Border Style="{StaticResource Panel}">
+                    <UniformGrid Columns="3">
+                        <StackPanel VerticalAlignment="Center" Margin="12,0">
+                            <TextBlock Text="A 罐液位   /   S7" Foreground="#567286"/>
+                            <TextBlock x:Name="TankA" FontSize="32" FontWeight="Bold" Foreground="#008579"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Margin="12,0">
+                            <TextBlock Text="B 罐液位   /   FINS" Foreground="#567286"/>
+                            <TextBlock x:Name="TankB" FontSize="32" FontWeight="Bold" Foreground="#1964AA"/>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Margin="12,0">
+                            <TextBlock Text="液位差   /   A − B" Foreground="#567286"/>
+                            <TextBlock x:Name="Delta" FontSize="32" FontWeight="Bold" Foreground="#163A51"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Panel}">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <TextBlock Text="站点监视" Style="{StaticResource Title}"/>
+                            <TextBlock HorizontalAlignment="Right" Text="点击一行选择写入目标" Foreground="#567286"/>
+                        </DockPanel>
+                        <Grid DockPanel.Dock="Top" Height="26" Margin="12,0" TextElement.Foreground="#567286" TextElement.FontSize="14">
+                            <TextBlock Text="设备与协议"/>
+                            <TextBlock Text="状态" Margin="197,0,0,0"/>
+                            <TextBlock Text="当前液位" Margin="298,0,0,0"/>
+                            <TextBlock Text="上限" Margin="550,0,0,0"/>
+                            <TextBlock Text="实收写入" Margin="645,0,0,0"/>
+                        </Grid>
+                        <ListBox x:Name="Stations" BorderThickness="0" SelectionChanged="Selected" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Cell" Background="White" Padding="12,0" Height="45" CornerRadius="6">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="Cell" Property="Background" Value="#D7F3ED"/></Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Cell" Property="BorderBrush" Value="#159D93"/><Setter TargetName="Cell" Property="BorderThickness" Value="1"/></Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.Resources>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                            </Style>
+                                        </Grid.Resources>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Status}" Foreground="{Binding Ink}" Margin="197,0,0,0"/>
+                                        <ProgressBar Margin="298,0,0,0" Width="124" HorizontalAlignment="Left" Height="10" Value="{Binding Bar, Mode=OneWay}"
+                                                     Maximum="1000" Background="#E1E9EE" BorderThickness="0" Foreground="#148E89"/>
+                                        <TextBlock Text="{Binding Level}" Margin="438,0,0,0"/>
+                                        <TextBlock Text="{Binding Limit}" Margin="550,0,0,0"/>
+                                        <TextBlock Text="{Binding Count}" Margin="664,0,0,0"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="1" Grid.RowSpan="2" Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <TextBlock x:Name="Target" Style="{StaticResource Title}"/>
+                        <TextBlock x:Name="Address" Foreground="#567286" Margin="0,5,0,10" TextTrimming="CharacterEllipsis"/>
+                        <DockPanel Margin="0,0,0,6">
+                            <Button DockPanel.Dock="Right" Content="预览写入" Width="124" Click="PreviewOne"/>
+                            <TextBox x:Name="Input" Text="85.5" FontSize="22" Padding="10,0" VerticalContentAlignment="Center"
+                                     BorderBrush="#ACBEC6" Margin="3" TextChanged="Edited"/>
+                        </DockPanel>
+                        <TextBlock Text="三站配方   /   液位上限" FontWeight="SemiBold" Margin="3,10,0,2"/>
+                        <UniformGrid Columns="2">
+                            <Button Content="预览配方" Click="Recipe"/>
+                            <Button Content="配方丢应答试验" Background="#FCE9D8" Foreground="#934319" Click="FaultRecipe"/>
+                        </UniformGrid>
+                        <Border Background="#F2F6F9" CornerRadius="6" Margin="3,9" Padding="11,6" Height="104">
+                            <TextBlock x:Name="Detail" TextWrapping="Wrap" LineHeight="22"/>
+                        </Border>
+                        <UniformGrid Columns="2">
+                            <Button x:Name="CancelButton" Content="取消" Click="Cancel"/>
+                            <Button x:Name="SendButton" Content="确认下发" Click="Send" Background="#007E77" Foreground="White"/>
+                        </UniformGrid>
+                        <Button Content="核对当前值并解除未决锁定" Click="Review"/>
+                        <TextBlock x:Name="Evidence" Foreground="#567286" TextWrapping="Wrap" Margin="4,8,0,0" FontSize="13"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="2" Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,5">
+                            <TextBlock Text="告警与工况" Style="{StaticResource Title}"/>
+                            <TextBlock x:Name="Alarm" HorizontalAlignment="Right" FontWeight="SemiBold" Foreground="#AA461F"/>
+                        </DockPanel>
+                        <UniformGrid Columns="6">
+                            <Button Content="A 罐超限" Click="High"/>
+                            <Button Content="B 罐超限" Click="HighB"/>
+                            <Button Content="恢复液位" Click="Normal"/>
+                            <Button x:Name="LinkButton" Content="断开 B 站" Click="Link"/>
+                            <Button Content="切换订阅值" Click="Notify"/>
+                            <Button Content="确认告警" Click="Ack"/>
+                        </UniformGrid>
+                        <TextBlock Margin="4,5" Text="跨站告警在液位差超过 35 个百分点时触发。B 站离线时，液位差失效。" FontSize="14" Foreground="#567286"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Panel}">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="导出诊断" Click="Export" MinHeight="38" Width="110" Margin="0"/>
+                            <TextBlock Text="操作回执" Style="{StaticResource Title}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="History" Margin="0,5" LineHeight="25" TextWrapping="Wrap" FontSize="14"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Viewbox>
+    </DockPanel>
+</Window>

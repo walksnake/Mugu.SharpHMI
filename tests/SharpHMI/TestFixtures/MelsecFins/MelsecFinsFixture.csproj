@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <Description>仅监听回环地址的独立三菱 TCP 与 FINS/UDP 验收站。</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,46 @@
+<Solution>
+  <Folder Name="/类库/">
+    <Project Path="Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+    <Project Path="Core/Mugu.SharpHMI.Core.csproj" />
+    <Project Path="Elements/Mugu.SharpHMI.Elements.csproj" />
+    <Project Path="Input/Mugu.SharpHMI.Input.csproj" />
+    <Project Path="Production.Abstractions/Mugu.SharpHMI.Production.Abstractions.csproj" />
+    <Project Path="Production.Wpf/Mugu.SharpHMI.Production.Wpf.csproj" />
+    <Project Path="Production/Mugu.SharpHMI.Production.csproj" />
+    <Project Path="Wpf/Mugu.SharpHMI.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/插件/">
+    <Project Path="Plugins/S7/Mugu.SharpHMI.S7.csproj" />
+    <Project Path="Plugins/Mitsubishi/Mugu.SharpHMI.Mitsubishi.csproj" />
+    <Project Path="Plugins/Fins/Mugu.SharpHMI.Fins.csproj" />
+    <Project Path="Plugins/TwinCatAds/Mugu.SharpHMI.TwinCatAds.csproj" />
+    <Project Path="Plugins/OpcUa/Mugu.SharpHMI.OpcUa.csproj" />
+    <Project Path="Plugins/Modbus/Mugu.SharpHMI.Modbus.csproj" />
+    <Project Path="Plugins/Operations/Mugu.SharpHMI.Operations.csproj" />
+    <Project Path="Plugins/Storage.Sqlite/Mugu.SharpHMI.Storage.Sqlite.csproj" />
+  </Folder>
+  <Folder Name="/示例/">
+    <Project Path="../../examples/SharpHMI/PointDemo/PointDemo.csproj" />
+    <Project Path="../../examples/SharpHMI/ProtocolDemo/Mugu.SharpHMI.ProtocolDemo.csproj" />
+    <Project Path="../../examples/SharpHMI/QuickStart/QuickStart.csproj" />
+    <Project Path="../../examples/SharpHMI/TankDemo/Mugu.SharpHMI.TankDemo.csproj" />
+  </Folder>
+  <Folder Name="/模拟与测试/">
+    <Project Path="../../tests/SharpHMI/TestFixtures/S7/S7Fixture.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/S7/S7Tests.csproj" />
+    <Project Path="../../tests/SharpHMI/TestFixtures/MelsecFins/MelsecFinsFixture.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/MelsecFins/MelsecFinsTests.csproj" />
+    <Project Path="../../tests/SharpHMI/TestFixtures/TwinCatAds/TwinCatAdsFixture.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/TwinCatAds/TwinCatAdsTests.csproj" />
+    <Project Path="../../tests/SharpHMI/TestFixtures/OpcUa/OpcUaFixture.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/OpcUa/OpcUaTests.csproj" />
+    <Project Path="../../tests/SharpHMI/UnitTests/Protocols/ProtocolsTests.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/Elements/ElementsTests.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/Modbus/ModbusTests.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/Production/ProductionTests.csproj" />
+    <Project Path="../../tests/SharpHMI/IntegrationTests/Wpf/WpfTests.csproj" />
+    <Project Path="../../tests/SharpHMI/PluginTests/TestPlugin/Mugu.SharpHMI.TestPlugin.csproj" />
+    <Project Path="../../tests/SharpHMI/TestFixtures/Slave/Mugu.SharpHMI.Slave.csproj" />
+    <Project Path="../../tests/SharpHMI/UnitTests/Core/CoreTests.csproj" />
+  </Folder>
+</Solution>

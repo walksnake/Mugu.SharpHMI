@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SharpHMI 三菱 MC 与 SLMP 二进制 3E、4E 驱动。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+    <InternalsVisibleTo Include="MelsecFinsTests" />
+  </ItemGroup>
+</Project>

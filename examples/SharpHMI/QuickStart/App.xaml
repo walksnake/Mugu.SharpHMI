@@ -1,0 +1,24 @@
+<Application x:Class="QuickStart.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:h="urn:mugu:sharphmi" StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <h:HmiResources DefaultDevice="Tank">
+                    <h:HmiResources.Devices>
+                        <h:Device Id="Tank" Driver="Memory" AllowWrites="True">
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Type="UInt16" Initial="485" Access="ReadWrite" Minimum="0" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                    </h:HmiResources.Devices>
+                    <h:HmiResources.Calculations>
+                        <h:ComputedTag Id="Percent" Function="Divide" Args="Level,10"/>
+                    </h:HmiResources.Calculations>
+                    <h:HmiResources.Actions>
+                        <h:PointAction Id="SetLevel" Target="Level" Function="Multiply" Args="$input,10"/>
+                    </h:HmiResources.Actions>
+                </h:HmiResources>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

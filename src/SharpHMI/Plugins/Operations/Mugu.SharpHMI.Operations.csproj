@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+<Application x:Class="Mugu.SharpHMI.WpfTests.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:h="urn:mugu:sharphmi" ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 启动之前由测试夹具填入系统动态分配的本地端口。 -->
+                <h:HmiResources DefaultDevice="Tank">
+                    <h:HmiResources.Devices>
+                        <h:Device Id="Tank" Driver="ModbusTcp" Host="127.0.0.1" PollIntervalMs="60"
+                                  TimeoutMs="600" AllowWrites="True">
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Type="UInt16" Access="ReadWrite" Offset="40" Maximum="1000"/>
+                                <h:Tag Id="Lamp" Type="Bool" Area="Coil" Access="ReadWrite" Offset="20"/>
+                                <h:Tag Id="Feedback" Type="Bool" Area="DiscreteInput" Offset="21"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                    </h:HmiResources.Devices>
+                    <h:HmiResources.Calculations>
+                        <h:ComputedTag Id="Percent" Function="Divide" Args="Level,10"/>
+                    </h:HmiResources.Calculations>
+                    <h:HmiResources.Actions>
+                        <h:PointAction Id="LevelSet" Target="Level" Function="Multiply" Args="$input,10" Confirm="True"/>
+                    </h:HmiResources.Actions>
+                    <h:HmiResources.Words>
+                        <h:Translations DefaultCulture="zh-CN">
+                            <h:Language Culture="zh-CN">
+                                <h:Phrase Key="Title" Text="液位"/>
+                                <h:Phrase Key="Default" Text="回退"/>
+                            </h:Language>
+                            <h:Language Culture="en">
+                                <h:Phrase Key="Title" Text="Level"/>
+                            </h:Language>
+                        </h:Translations>
+                    </h:HmiResources.Words>
+                </h:HmiResources>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/Modbus/Mugu.SharpHMI.Modbus.csproj" />
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/S7/Mugu.SharpHMI.S7.csproj" />
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/Fins/Mugu.SharpHMI.Fins.csproj" />
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/Mitsubishi/Mugu.SharpHMI.Mitsubishi.csproj" />
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/TwinCatAds/Mugu.SharpHMI.TwinCatAds.csproj" />
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/OpcUa/Mugu.SharpHMI.OpcUa.csproj" />
+    <PackageReference Include="Beckhoff.TwinCAT.Ads.SymbolicServer" Version="8.0.123" />
+    <PackageReference Include="Beckhoff.TwinCAT.Ads.TcpRouter" Version="8.0.123" />
+  </ItemGroup>
+</Project>

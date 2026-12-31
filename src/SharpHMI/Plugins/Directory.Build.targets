@@ -1,0 +1,10 @@
+<Project>
+  <!-- 仅带清单的按需驱动随项目引用传递，原有内置模块仍由宿主注册。 -->
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/$(AssemblyName).hmi.json')">
+    <None Update="*.LICENSE" Pack="true" PackagePath="licenses/" CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" TargetPath="licenses/%(Filename)%(Extension)" />
+    <None Update="$(AssemblyName).hmi.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          TargetPath="HmiPlugins/$(AssemblyName).hmi.json" Pack="true" PackagePath="buildTransitive/$(AssemblyName).hmi.json" />
+    <None Include="$(MSBuildThisFileDirectory)Driver.targets" Pack="true" PackagePath="buildTransitive/$(AssemblyName).targets" />
+  </ItemGroup>
+</Project>

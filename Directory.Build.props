@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <NuGetAudit>false</NuGetAudit>
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+  <!-- 默认使用本仓库的离线源，脚本可以在当前进程选择隔离的还原环境。 -->
+  <PropertyGroup Condition="'$(RestoreSources)' == ''">
+    <RestoreSources>$(MSBuildThisFileDirectory)tests/.build/sharphmi/feed</RestoreSources>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)tests/.build/sharphmi/packages</RestorePackagesPath>
+  </PropertyGroup>
+</Project>

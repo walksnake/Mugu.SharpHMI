@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>TankDemo</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/SharpHMI/Wpf/Mugu.SharpHMI.Wpf.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Production.Wpf/Mugu.SharpHMI.Production.Wpf.csproj"/>
+    <ProjectReference Include="../../../src/SharpHMI/Plugins/Storage.Sqlite/Mugu.SharpHMI.Storage.Sqlite.csproj"/>
+    <ProjectReference Include="../../../tests/SharpHMI/TestFixtures/Slave/Mugu.SharpHMI.Slave.csproj"/>
+  </ItemGroup>
+</Project>

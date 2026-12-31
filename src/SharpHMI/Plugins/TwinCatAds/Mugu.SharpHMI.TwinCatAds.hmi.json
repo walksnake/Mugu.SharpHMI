@@ -1,0 +1,7 @@
+{
+  "Id": "Mugu.SharpHMI.TwinCatAds",
+  "Assembly": "Mugu.SharpHMI.TwinCatAds.dll",
+  "Contract": 1,
+  "Requires": [],
+  "Package": true
+}

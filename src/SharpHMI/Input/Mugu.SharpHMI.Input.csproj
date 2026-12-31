@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Mugu.SharpHMI.Wpf</RootNamespace>
+    <Description>SharpHMI 原生编辑器适配、触屏软键盘与离线候选输入。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ToolGood.Words.Pinyin" Version="3.1.0.4" />
+    <None Update="ToolGood.Words.Pinyin.LICENSE" Pack="true" PackagePath="ThirdParty/" />
+    <InternalsVisibleTo Include="ElementsTests" />
+  </ItemGroup>
+</Project>

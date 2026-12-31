@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>独立回环 AMS / ADS 模拟从站，供示例和集成测试使用。</Description>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/SharpHMI/Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

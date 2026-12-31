@@ -1,0 +1,14 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:h="urn:mugu:sharphmi" Width="560" Height="560" FontSize="20"
+        FontFamily="Microsoft YaHei UI" WindowStartupLocation="CenterScreen" Title="SharpHMI · 离线入门">
+    <StackPanel Margin="32">
+        <TextBlock Text="模拟罐液位 (%)" FontSize="24"/>
+        <TextBlock Text="{h:Connection Tank}"/>
+        <TextBlock Text="{h:Read Calc.Percent}" FontSize="40"/>
+        <ProgressBar Height="24" Maximum="100" Value="{h:Read Calc.Percent, Field=Value}" Margin="0,12"/>
+        <TextBox Name="Draft" h:Keyboard.Layout="Decimal" Height="50" VerticalContentAlignment="Center"/>
+        <Button Height="56" Content="预览并写入" Margin="0,16" Command="{h:Invoke SetLevel}"
+                CommandParameter="{Binding ElementName=Draft, Path=Text}"/>
+        <TextBlock Text="{h:WriteResult Level}"/>
+    </StackPanel>
+</Window>

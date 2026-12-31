@@ -1,0 +1,7 @@
+{
+  "Id": "Mugu.SharpHMI.Fins",
+  "Assembly": "Mugu.SharpHMI.Fins.dll",
+  "Contract": 1,
+  "Requires": [],
+  "Package": true
+}

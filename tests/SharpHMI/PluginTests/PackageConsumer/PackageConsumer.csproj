@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <HmiVersion Condition="'$(HmiVersion)' == ''">1.0.0-preview.2</HmiVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mugu.SharpHMI.Core" Version="$(HmiVersion)" />
+    <PackageReference Include="Mugu.SharpHMI.S7" Version="$(HmiVersion)" />
+    <PackageReference Include="Mugu.SharpHMI.Mitsubishi" Version="$(HmiVersion)" />
+    <PackageReference Include="Mugu.SharpHMI.Fins" Version="$(HmiVersion)" />
+    <PackageReference Include="Mugu.SharpHMI.TwinCatAds" Version="$(HmiVersion)" />
+    <PackageReference Include="Mugu.SharpHMI.OpcUa" Version="$(HmiVersion)" />
+  </ItemGroup>
+</Project>

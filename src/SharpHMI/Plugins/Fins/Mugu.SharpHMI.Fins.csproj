@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>SharpHMI 欧姆龙 CS/CJ 兼容 FINS/UDP 内存区驱动。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Abstractions/Mugu.SharpHMI.Abstractions.csproj" />
+    <Compile Include="../Mitsubishi/Shared/*.cs" Link="Shared/%(Filename)%(Extension)"/>
+    <InternalsVisibleTo Include="MelsecFinsTests" />
+  </ItemGroup>
+</Project>

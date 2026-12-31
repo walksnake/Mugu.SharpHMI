@@ -1,0 +1,64 @@
+# 本地应用及其专用测试，公开仓库保留通用类库和示例
+/app/
+/tests/Trimmer/
+
+# 内部开发记录、应用设计与验收资料
+/docs/**/development/
+/docs/**/HANDOVER.md
+/docs/archive/
+/docs/design/trimmer/
+/docs/tests/trimmer-*.md
+/docs/ui/trimmer/
+
+# 编译、发布、包缓存与测试输出
+bin/
+obj/
+.build/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+*.trx
+*.coverage
+*.coveragexml
+__pycache__/
+*.pyc
+
+# 开发机设置和临时文件
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+*.DotSettings.user
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+
+# 运行日志、模拟数据和本地数据库
+*.log
+*.splc
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+# Windows 上不能把 Storage.Sqlite 等源码目录当作数据库文件
+!*.sqlite/
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# 本机凭据、私钥及证书容器
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.snk

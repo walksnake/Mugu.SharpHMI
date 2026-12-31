@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Description>提供面向触摸屏的 WPF 点位、命令、图表和多语言支持。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/Mugu.SharpHMI.Core.csproj"/>
+    <ProjectReference Include="../Plugins/Operations/Mugu.SharpHMI.Operations.csproj"/>
+    <ProjectReference Include="../Plugins/Modbus/Mugu.SharpHMI.Modbus.csproj"/>
+    <ProjectReference Include="../Input/Mugu.SharpHMI.Input.csproj"/>
+    <ProjectReference Include="../Elements/Mugu.SharpHMI.Elements.csproj"/>
+    <EmbeddedResource Include="builtins.json" LogicalName="SharpHMI.Plugins"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseHmiPackage)' == 'true'">
+    <PackageReference Include="Mugu.SharpHMI.Wpf" Version="1.0.0-preview.2" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseHmiPackage)' != 'true'">
+    <ProjectReference Include="../../../src/SharpHMI/Wpf/Mugu.SharpHMI.Wpf.csproj" />
+  </ItemGroup>
+</Project>

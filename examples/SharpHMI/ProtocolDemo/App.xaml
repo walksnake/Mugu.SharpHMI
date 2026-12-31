@@ -1,0 +1,114 @@
+<Application x:Class="ProtocolDemo.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:h="urn:mugu:sharphmi"
+    xmlns:s="clr-namespace:Mugu.SharpHMI.Production;assembly=Mugu.SharpHMI.Storage.Sqlite"
+    ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <h:HmiResources>
+                    <h:HmiResources.TouchInput>
+                        <h:TouchInput Provider="BuiltIn" AutoAttach="True"/>
+                    </h:HmiResources.TouchInput>
+                    <!-- 示例宿主注入动态回环端口、ADS 路由和 UA 临时受信身份。 -->
+                    <h:HmiResources.Devices>
+                        <h:Device Id="Siemens" Driver="S7Classic" Host="127.0.0.1" Port="0" PollIntervalMs="200" TimeoutMs="900" AllowWrites="True">
+                            <h:Device.Options>
+                                <h:Option Key="Cpu" Value="S71500"/>
+                                <h:Option Key="Rack" Value="0"/>
+                                <h:Option Key="Slot" Value="1"/>
+                            </h:Device.Options>
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Address="DB1.DBW2"/>
+                                <h:Tag Id="Limit" Address="DB1.DBW4" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                        <h:Device Id="Omron" Driver="FinsUdp" Host="127.0.0.1" Port="0" PollIntervalMs="200" TimeoutMs="900" AllowWrites="True">
+                            <h:Device.Options>
+                                <h:Option Key="Profile" Value="CsCj"/>
+                                <h:Option Key="LocalAddress" Value="127.0.0.1"/>
+                                <h:Option Key="LocalPort" Value="0"/>
+                                <h:Option Key="SourceNode" Value="10"/>
+                                <h:Option Key="DestinationNode" Value="20"/>
+                            </h:Device.Options>
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Address="D100"/>
+                                <h:Tag Id="Limit" Address="D101" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                        <h:Device Id="Mc" Driver="McTcp" Host="127.0.0.1" Port="0" PollIntervalMs="200" TimeoutMs="900" AllowWrites="True">
+                            <h:Device.Options>
+                                <h:Option Key="Frame" Value="3E"/>
+                                <h:Option Key="DeviceSpec" Value="QCompatible"/>
+                                <h:Option Key="MonitorTicks" Value="1"/>
+                            </h:Device.Options>
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Address="D100"/>
+                                <h:Tag Id="Limit" Address="D101" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                        <h:Device Id="Slmp" Driver="SlmpTcp" Host="127.0.0.1" Port="0" PollIntervalMs="200" TimeoutMs="900" AllowWrites="True">
+                            <h:Device.Options>
+                                <h:Option Key="Frame" Value="4E"/>
+                                <h:Option Key="DeviceSpec" Value="QCompatible"/>
+                                <h:Option Key="MonitorTicks" Value="1"/>
+                            </h:Device.Options>
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Address="D100"/>
+                                <h:Tag Id="Limit" Address="D101" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                        <h:Device Id="Ads" Driver="TwinCatAds" PollIntervalMs="200" TimeoutMs="5000" AllowWrites="True">
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Address="GVL.Level"/>
+                                <h:Tag Id="Limit" Address="GVL.Limit" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                        <h:Device Id="Ua" Driver="OpcUa" PollIntervalMs="200" TimeoutMs="5000" AllowWrites="True">
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Address="s=Level"/>
+                                <h:Tag Id="Limit" Address="s=Limit" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                        <h:Device Id="Legacy" Driver="ModbusTcp" Host="127.0.0.1" Port="0" PollIntervalMs="200" TimeoutMs="5000" AllowWrites="True">
+                            <h:Device.Tags>
+                                <h:Tag Id="Level" Area="InputRegister"/>
+                                <h:Tag Id="Limit" Offset="1" Access="ReadWrite" Minimum="10" Maximum="1000"/>
+                            </h:Device.Tags>
+                        </h:Device>
+                    </h:HmiResources.Devices>
+                    <h:HmiResources.Calculations>
+                        <h:ComputedTag Id="RawDelta" Function="Subtract" Args="Siemens.Level,Omron.Level" MaxSkewMs="700"/>
+                        <h:ComputedTag Id="Delta" Function="Divide" Args="Calc.RawDelta,10"/>
+                    </h:HmiResources.Calculations>
+                    <h:HmiResources.Actions>
+                        <h:PointAction Id="SetSiemens" Target="Siemens.Limit" Function="Multiply" Args="$input,10"/>
+                        <h:PointAction Id="SetOmron" Target="Omron.Limit" Function="Multiply" Args="$input,10"/>
+                        <h:PointAction Id="SetMc" Target="Mc.Limit" Function="Multiply" Args="$input,10"/>
+                        <h:PointAction Id="SetSlmp" Target="Slmp.Limit" Function="Multiply" Args="$input,10"/>
+                        <h:PointAction Id="SetAds" Target="Ads.Limit" Function="Multiply" Args="$input,10"/>
+                        <h:PointAction Id="SetUa" Target="Ua.Limit" Function="Multiply" Args="$input,10"/>
+                        <h:PointAction Id="SetLegacy" Target="Legacy.Limit" Function="Multiply" Args="$input,10"/>
+                    </h:HmiResources.Actions>
+                </h:HmiResources>
+                <h:ProductionResources>
+                    <h:ProductionResources.Store>
+                        <s:SqliteFactory FileName="data/verification.db"/>
+                    </h:ProductionResources.Store>
+                    <h:ProductionResources.Alarms>
+                        <h:LimitAlarm Id="HighA" Device="Siemens" Point="Siemens.Level" HighPoint="Siemens.Limit" Deadband="20" MessageKey="HighA"/>
+                        <h:LimitAlarm Id="HighB" Device="Omron" Point="Omron.Level" HighPoint="Omron.Limit" Deadband="20" MessageKey="HighB"/>
+                        <h:LimitAlarm Id="Difference" Device="Siemens" Point="Calc.Delta" High="35" Deadband="1" MessageKey="Difference"/>
+                        <h:LimitAlarm Id="OmronLink" Device="Omron" Connection="True" OnDelayMs="1500" MessageKey="OmronLink"/>
+                    </h:ProductionResources.Alarms>
+                    <h:ProductionResources.Recipes>
+                        <h:RecipeSchema Id="Limits">
+                            <h:RecipeParameter Id="Siemens" Label="A 罐上限" Unit="%" ApplyAction="SetSiemens" Minimum="1" Maximum="100" DecimalPlaces="1"/>
+                            <h:RecipeParameter Id="Omron" Label="B 罐上限" Unit="%" ApplyAction="SetOmron" Minimum="1" Maximum="100" DecimalPlaces="1"/>
+                            <h:RecipeParameter Id="Mc" Label="MC上限" Unit="%" ApplyAction="SetMc" Minimum="1" Maximum="100" DecimalPlaces="1"/>
+                        </h:RecipeSchema>
+                    </h:ProductionResources.Recipes>
+                </h:ProductionResources>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

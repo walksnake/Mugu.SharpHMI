@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/TwinCatAds/Mugu.SharpHMI.TwinCatAds.csproj" />
+    <ProjectReference Include="../../TestFixtures/TwinCatAds/TwinCatAdsFixture.csproj" />
+  </ItemGroup>
+</Project>

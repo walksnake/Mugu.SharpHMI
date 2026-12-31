@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/SharpHMI/Plugins/S7/Mugu.SharpHMI.S7.csproj" />
+    <ProjectReference Include="../../TestFixtures/S7/S7Fixture.csproj" />
+  </ItemGroup>
+</Project>

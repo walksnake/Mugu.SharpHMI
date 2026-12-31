@@ -1,0 +1,7 @@
+{
+  "Id": "Mugu.SharpHMI.OpcUa",
+  "Assembly": "Mugu.SharpHMI.OpcUa.dll",
+  "Contract": 1,
+  "Requires": [],
+  "Package": true
+}

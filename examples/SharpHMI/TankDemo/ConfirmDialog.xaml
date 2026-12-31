@@ -1,0 +1,14 @@
+<Window x:Class="TankDemo.ConfirmDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:h="urn:mugu:sharphmi"
+    xmlns:local="clr-namespace:TankDemo" FontFamily="Microsoft YaHei UI"
+    Width="520" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+    ShowInTaskbar="False" Background="White" Foreground="{StaticResource Ink}">
+    <StackPanel Margin="28">
+        <TextBlock Name="Target" FontSize="22" FontWeight="SemiBold"/>
+        <TextBlock Name="Info" Margin="0,20" TextWrapping="Wrap" FontSize="17"/>
+        <UniformGrid Columns="2">
+            <Button Name="Cancel" Style="{StaticResource Action}" IsCancel="True" MinHeight="58"/>
+            <Button Name="Apply" Style="{StaticResource Primary}" Click="Accept" MinHeight="58"/>
+        </UniformGrid>
+    </StackPanel>
+</Window>

@@ -3,6 +3,7 @@
 /tests/Trimmer/
 
 # 内部开发记录、应用设计与验收资料
+/AGENTS.md
 /docs/**/development/
 /docs/**/HANDOVER.md
 /docs/archive/

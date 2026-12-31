@@ -95,7 +95,7 @@ pwsh -NoProfile -File scripts/SharpHMI/test-sharphmi.ps1 -Area Core -Offline
 
 - **接入项目**　[类库手册](docs/SharpHMI/reference/sharphmi.md)介绍如何使用 `tests/.build/sharphmi/feed/` 中的本地包。[控件与触屏](docs/SharpHMI/reference/sharphmi-elements.md)、[点位操作](docs/SharpHMI/reference/point-actions.md)和[生产管理](docs/SharpHMI/reference/sharphmi-production.md)提供更多用法。
 - **扩展协议**　实现 [`IDriverProvider` 和 `IPointDriver`](src/SharpHMI/Abstractions/Drivers.cs)，通过 `HmiPlugins/*.hmi.json` 清单加载。可参考[独立测试插件](tests/SharpHMI/PluginTests/TestPlugin/)。
-- **报告问题或提交改动**　请先阅读[贡献指南](AGENTS.md)。报告问题时附上复现步骤、运行环境和脱敏后的点位配置。提交改动时说明影响范围和定向测试结果。
+- **报告问题或提交改动**　报告问题时附上复现步骤、运行环境和脱敏后的点位配置。提交改动时说明影响范围和定向测试结果。界面改动建议附上前后截图。
 
 ## 许可证
 

@@ -17,4 +17,4 @@
 - [触屏输入和专用控件](SharpHMI/reference/sharphmi-elements.md)涵盖键盘、仪表、图形与趋势。
 - [生产管理](SharpHMI/reference/sharphmi-production.md)介绍用户权限、配方、告警、历史和审计。
 - [多协议设计](SharpHMI/design/index.md)说明驱动契约、报文和各协议的适用范围。
-- [贡献指南](../AGENTS.md)与[分区测试脚本](../scripts/SharpHMI/test-sharphmi.ps1)说明如何验证改动。
+- [构建与贡献](../README.md#构建与贡献)介绍本地构建和提交要求。使用[分区测试脚本](../scripts/SharpHMI/test-sharphmi.ps1)验证受影响的模块。

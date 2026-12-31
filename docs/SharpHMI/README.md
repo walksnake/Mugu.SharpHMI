@@ -25,6 +25,6 @@ SharpHMI 是供 .NET 10 WPF 应用引用的类库。应用负责窗口、导航�
 | TwinCatAds | Mugu.SharpHMI.TwinCatAds | [符号与通知](reference/twincat-ads.md) |
 | OpcUa | Mugu.SharpHMI.OpcUa | [安全端点与订阅](reference/opcua.md) |
 
-这些包在 `1.0.0-preview.2` 已通过本机回环验证。[第三方互操作测试脚本](../../scripts/SharpHMI/test-protocol-crosscheck.ps1)提供独立复验入口。硬件型号、固件和现场路由需分别验收。
+从 NuGet.org 安装 [Mugu.SharpHMI.Wpf](https://www.nuget.org/packages/Mugu.SharpHMI.Wpf/1.0.0-preview.3) 和所需驱动，版本统一为 `1.0.0-preview.3`。完整清单见[安装与部署](../wiki/deployment.md)。[第三方互操作测试脚本](../../scripts/SharpHMI/test-protocol-crosscheck.ps1)提供独立复验入口。硬件型号、固件和现场路由需分别验收。
 
 [解决方案](../../src/SharpHMI/SharpHMI.slnx) · [总索引](../README.md) · [双罐界面](../ui/sharphmi/tank-demo.png)

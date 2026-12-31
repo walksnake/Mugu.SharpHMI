@@ -1,6 +1,8 @@
 # SharpHMI 文档
 
-[仓库首页](../README.md) · [类库与驱动手册](SharpHMI/README.md) · [解决方案](../src/SharpHMI/SharpHMI.slnx)
+[仓库首页](../README.md) · [中文 Wiki](wiki/README.md) · [NuGet 安装与部署](wiki/deployment.md) · [类库与驱动手册](SharpHMI/README.md) · [解决方案](../src/SharpHMI/SharpHMI.slnx)
+
+初次使用请从[第一个 WPF 工程](wiki/project.md)开始。需要处理断线或核对写入结果时，可直接查阅[故障排查](wiki/troubleshooting.md)。
 
 ## 运行示例
 

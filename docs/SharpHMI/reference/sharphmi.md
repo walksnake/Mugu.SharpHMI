@@ -17,12 +17,12 @@
 ./scripts/SharpHMI/test-sharphmi.ps1 -Area Demo -Offline
 ~~~
 
-- `tests/.build/sharphmi/feed/` 存放 16 个 SharpHMI 包和传递依赖。消费工程将该目录设为本地 NuGet 源，目标使用 `net10.0-windows` 和 `UseWPF=true`。单独引用 `Mugu.SharpHMI.Wpf` 即可获得基础功能。当前包版本为 `1.0.0-preview.2`。
+- 应用使用 `net10.0-windows` 和 `UseWPF=true`，通过 NuGet 安装 [Mugu.SharpHMI.Wpf](https://www.nuget.org/packages/Mugu.SharpHMI.Wpf/1.0.0-preview.3) 即可获得基础功能。所有模块统一为 `1.0.0-preview.3`，详见[包清单与部署](../../wiki/deployment.md)。打包输出位于 `tests/.build/sharphmi/feed/`。
 - 参考[驱动包列表](../README.md)按需引用同版本包。包内 `buildTransitive` 目标将清单放入发布目录的 `HmiPlugins`，入口 DLL 由应用的依赖图加载。应用不必手动注册这些驱动。升级或移除包后使用新的发布目录，避免旧清单残留。分发时保留第三方许可和依赖通知。
 - [七站综合验收](../../../examples/SharpHMI/ProtocolDemo/README.md)在同一 App.xaml 声明七台设备并按逻辑点名计算。运行 `./scripts/SharpHMI/test-sharphmi.ps1 -Area ProtocolDemo -Offline` 连续验证正常启动、异常断线、配方分项和重启锁定。
 - 需要生产界面时另引用 `Mugu.SharpHMI.Production.Wpf` 和 `Mugu.SharpHMI.Storage.Sqlite`。前者包含服务与面板，后者使用 Windows 的 `winsqlite3.dll`。核心层和插件不依赖 IDE、SharpPLC 运行时或模拟器。
 - `-Consumer` 从新缓存还原[最小宿主](../../../examples/SharpHMI/QuickStart/QuickStart.csproj)，检查依赖均为包，实际打开和关闭窗口。另在[独立消费工程](../../../tests/SharpHMI/PluginTests/PackageConsumer/)检查五个包的六个驱动入口各有唯一提供者。
-- 改动包后对外发布应递增版本，替换离线源中同版本文件不会刷新已有的 NuGet 缓存。这里的候选包仅用于本次验收。
+- 改动包后对外发布应递增版本，替换离线源中同版本文件不会刷新已有的 NuGet 缓存。
 
 ## 3. 页面只声明点位
 

@@ -1,0 +1,25 @@
+<Project>
+  <!-- 只为产品类库设置发布信息，沿用仓库的离线还原和编译约定。 -->
+  <Import Project="../../Directory.Build.props" />
+  <PropertyGroup>
+    <Version>1.0.0-preview.3</Version>
+    <Authors>walksnake</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/walksnake/Mugu.SharpHMI</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/walksnake/Mugu.SharpHMI.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>SharpHMI;HMI;PLC;WPF;IndustrialAutomation</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Abstractions'">SharpHMI 设备驱动、点位采样、运算和写入策略的公共契约。</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Core'">SharpHMI 多站采集、数据质量、跨站计算、写入预览与回读协调引擎。</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Operations'">SharpHMI 内存模拟站、点位运算函数与写入操作。</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Production.Abstractions'">SharpHMI 生产会话、配方、告警、身份和存储契约。</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Production'">SharpHMI 账户、配方下发、告警、历史记录与操作审计服务。</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Production.Wpf'">SharpHMI 生产管理的 WPF 面板、会话绑定与操作权限集成。</Description>
+    <Description Condition="'$(MSBuildProjectName)' == 'Mugu.SharpHMI.Storage.Sqlite'">SharpHMI 生产数据的本地 SQLite 存储，使用 Windows 系统组件 winsqlite3.dll。</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../docs/SharpHMI/nuget.md" Pack="true" PackagePath="README.md" />
+    <None Include="$(MSBuildThisFileDirectory)../../LICENSE" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/sharphmi-env.ps1"
 $feed = Join-Path $HmiOut 'feed'
 $release = Join-Path $HmiOut 'demo'
-$version = '1.0.0-preview.2'
+$version = '1.0.0-preview.3'
 $protocol = Join-Path $HmiOut 'protocol-demo'
 if ($Offline) { $env:RestoreSources = $feed }
 
